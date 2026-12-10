@@ -1,0 +1,9 @@
+<?php
+require_once __DIR__ . '/../config/database.php';require_once __DIR__ . '/../includes/functions.php';$basePath='../';
+$products=$conn->query("SELECT p.product_id,p.product_name,p.price,c.category_name FROM products p LEFT JOIN categories c ON c.category_id=p.category_id ORDER BY p.product_name")->fetch_all(MYSQLI_ASSOC);
+$slots=['top'=>'Top / Shirt','bottom'=>'Bottom','shoes'=>'Shoes','outerwear'=>'Outerwear','accessory'=>'Accessory'];
+page_header('Outfit Builder',$basePath,'builder-page');
+?>
+<section class="builder-hero"><div class="container"><span class="eyebrow">STYLE IT YOUR WAY</span><h1>Build your look.</h1><p class="form-note">Choose pieces from the collection and bring your outfit together.</p></div></section>
+<div class="container builder-layout"><form class="form-card" action="save_outfit.php" method="post"><div class="field"><label>Give your outfit a name</label><input name="outfit_name" placeholder="e.g. Weekend in the city" required maxlength="100"></div><?php foreach($slots as $key=>$label): ?><div class="field" style="margin-top:18px"><label><?= e($label) ?></label><select name="<?= e($key) ?>"><option value="">Choose a piece</option><?php foreach($products as $p): ?><option value="<?= (int)$p['product_id'] ?>"><?= e($p['product_name']) ?> — <?= money_iqd($p['price']) ?></option><?php endforeach; ?></select></div><?php endforeach; ?><button class="btn" style="margin-top:25px">Save this outfit ↗</button></form><aside class="builder-preview"><span class="eyebrow">YOUR STYLE NOTES</span><h2 style="font:30px var(--serif)">A look that feels like you.</h2><p class="form-note">Mix a favourite top with the right shoes and finishing layer. Your selected pieces will be saved to your account.</p><div style="margin-top:35px;font:70px var(--serif);color:#b5a18d">✳</div><a class="text-link" href="../pages/shop.php">Explore all pieces ↗</a></aside></div>
+<?php page_footer($basePath); ?>
