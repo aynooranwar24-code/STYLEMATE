@@ -30,7 +30,7 @@ MySQL database for managing users, products, orders, shopping carts, wishlists, 
 
 ## Project Team
 
-Developed by Aynur Nouri and Sama.
+Developed by Aynur Nouri and Sama Ahmed.
 
 ## Project Type
 
